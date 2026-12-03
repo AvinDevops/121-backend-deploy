@@ -11,14 +11,39 @@ pipeline {
         string(name: 'appVersion', defaultValue: '1.0.0', description: 'What is the application version?')
     }
     stages {
-        stage('test') {
-            steps {
-                script {
-                    echo "Application Version: ${params.appVersion}"
-                }
-            }
+        // stage('test') {
+        //     steps {
+        //         script {
+        //             echo "Application Version: ${params.appVersion}"
+        //         }
+        //     }
             
-        }   
+        // }   
+        stage('Init') {
+            steps {
+                sh """
+                    cd terraform
+                    terraform init -var="app_version=${params.appVersion}
+                """
+            }
+        }
+        stage('Plan') {
+            steps {
+                sh """
+                    pwd
+                    cd terraform
+                    terraform plan -var="app_version=${params.appVersion}"
+                """
+            }
+        }
+        // stage('Apply') {
+        //     steps {
+        //         sh """
+        //             cd terraform
+        //             terraform apply
+        //         """
+        //     }
+        // }
     }
     post {
         always {

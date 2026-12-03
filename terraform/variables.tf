@@ -18,3 +18,6 @@ variable "common_tags" {
 variable "zone_name" {
     default = "avinexpense.shop"
 }
+
+variable "app_version" {
+}
